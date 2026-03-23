@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Slider</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#f4f4f4;
+}
+
+.slider{
+max-width:800px;
+margin:auto;
+overflow:hidden;
+position:relative;
+}
+
+.slides{
+display:none;
+width:100%;
+}
+
+.slides img{
+width:100%;
+height:auto;
+border-radius:10px;
+}
+
+/* buttons */
+
+.prev, .next{
+cursor:pointer;
+position:absolute;
+top:50%;
+padding:10px;
+color:white;
+font-size:20px;
+font-weight:bold;
+background:rgba(0,0,0,0.5);
+border-radius:5px;
+user-select:none;
+}
+
+.prev{
+left:10px;
+}
+
+.next{
+right:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2 style="text-align:center">Image Slide Show</h2>
+
+<div class="slider">
+
+<div class="slides">
+<img src="https://picsum.photos/800/400?1">
+</div>
+
+<div class="slides">
+<img src="https://picsum.photos/800/400?2">
+</div>
+
+<div class="slides">
+<img src="https://picsum.photos/800/400?3">
+</div>
+
+<div class="slides">
+<img src="https://picsum.photos/800/400?4">
+</div>
+
+<a class="prev" onclick="changeSlide(-1)">❮</a>
+<a class="next" onclick="changeSlide(1)">❯</a>
+
+</div>
+
+<script>
+
+let slideIndex = 1;
+showSlides(slideIndex);
+
+function changeSlide(n){
+showSlides(slideIndex += n);
+}
+
+function showSlides(n){
+
+let slides = document.getElementsByClassName("slides");
+
+if(n > slides.length){
+slideIndex = 1;
+}
+
+if(n < 1){
+slideIndex = slides.length;
+}
+
+for(let i=0;i<slides.length;i++){
+slides[i].style.display="none";
+}
+
+slides[slideIndex-1].style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
